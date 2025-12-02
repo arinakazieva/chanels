@@ -1,14 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 func main() {
-	ch := make(chan string)
-
-	go func() {
-		ch <- "Hello, World!"
-	}()
-
-	message := <-ch
-	fmt.Println(message)
+	logCh := make(chan string, 5)
+	go logger(logCh)
+	for i := 0; i < 8; i++ {
+		logCh <- fmt.Sprintf("Message %d", i)
+	}
+	time.Sleep(2 * time.Second)
 }
